@@ -1,98 +1,113 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import { Alert, Image, StyleSheet, Text, TouchableOpacity, View, } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function App() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.container}>
+      <View style={styles.profileSection}>
+        <Image source={require('../../assets/images/profile.jpg')} style={styles.profileImage}/>
+        <Text style={styles.username}>Loopy</Text>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <View style={styles.tabSection}>
+        <TouchableOpacity style={[styles.tabButton, styles.leftTab]} onPress={() => Alert.alert('Button 1 Pressed')}>
+          <Text style={styles.tabText}>Button 1</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.tabButton, styles.rightTab]} onPress={() => Alert.alert('Button 2 Pressed')}>
+          <Text style={styles.tabText}>Button 2</Text>
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.contentSection}>
+        <Image source={require('../../assets/images/loopy1.jpg')} style={styles.gridImage} />
+        <Image source={require('../../assets/images/loopy2.jpg')} style={styles.gridImage} />
+        <Image source={require('../../assets/images/loopy3.jpg')} style={styles.gridImage} />
+        <Image source={require('../../assets/images/loopy4.jpg')} style={styles.gridImage} />
+        <Image source={require('../../assets/images/loopy5.jpg')} style={styles.gridImage} />
+        <Image source={require('../../assets/images/loopy6.jpg')} style={styles.gridImage} />
+      </View>
+
+      <TouchableOpacity style={styles.bottomButton} onPress={() => Alert.alert('Bottom Bar Pressed')}>
+        <Text style={styles.bottomText}>Bottom Bar</Text>
+      </TouchableOpacity>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    flex: 1,
+    backgroundColor: '#f2f2f2',
+    paddingTop: 75,
+  },
+
+  profileSection: {
     alignItems: 'center',
-    gap: 8,
+    marginBottom: 20,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  profileImage: {
+    width: 150,
+    height: 150,
+    borderRadius: 10,
+    marginBottom: 10,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  username: {
+    fontSize: 18,
+    marginTop: 10,
+    fontWeight: 'bold',
+    color:'hotpink',
+  },
+
+  tabSection: {
+    flexDirection: 'row',
+    marginBottom: 15,
+  },
+
+  tabButton: {
+    flex: 1,
+    padding: 15,
+    alignItems: 'center',
+  },
+
+  leftTab: {
+    backgroundColor: 'hotpink',
+  },
+
+  rightTab: {
+    backgroundColor: 'pink',
+  },
+
+  tabText: {
+    color: '#fff',
+    fontWeight: 'bold',
+  },
+
+  contentSection: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-around',
+    paddingHorizontal: 10,
+  },
+
+  gridImage: {
+    width: '30%',
+    height: 110,
+    marginVertical: 12,
+    borderRadius: 8,
+  },
+
+  bottomButton: {
+    marginTop: 'auto',
+    backgroundColor: 'deeppink',
+    padding: 18,
+    alignItems: 'center',
+  },
+
+  bottomText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });
